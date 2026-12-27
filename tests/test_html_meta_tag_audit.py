@@ -15,6 +15,11 @@ class MetaTests(unittest.TestCase):
         result = audit('<body><meta name="description" content="x"><title>Body</title></body>')
         self.assertIsNone(result["title"])
         self.assertNotIn("description", [m["name"] for m in result["meta"]])
+
+    def test_body_start_closes_unterminated_head(self):
+        result = audit('<html><head><title>Head</title><body><meta name="description" content="body">')
+        self.assertEqual(result["title"], "Head")
+        self.assertEqual(result["meta"], [])
     def test_title_whitespace(self):
         self.assertEqual(audit("<head><title> A  B </title></head>")["title"], "A B")
 

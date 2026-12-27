@@ -16,6 +16,10 @@ class MetaParser(HTMLParser):
         self.links: list[dict[str, str | None]] = []
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == "body":
+            self.in_head = False
+            self.in_title = False
+            return
         if tag == "head": self.in_head = True
         if self.in_head and tag == "title": self.in_title = True
         if self.in_head and tag == "meta":
